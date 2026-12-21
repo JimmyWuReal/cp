@@ -53,5 +53,7 @@ vim.keymap.set({ "n", "i" }, "<F3>", function()
     run_buffer = vim.api.nvim_get_current_buf()
     vim.bo.bufhidden = "wipe"
     vim.fn.jobstart({ binary }, { term = true, cwd = vim.fs.dirname(source) })
+    -- Once out of terminal mode, `q` closes the run split (bufhidden=wipe also drops the buffer).
+    vim.keymap.set("n", "q", "<Cmd>close<CR>", { buffer = true, nowait = true, desc = "Close run output" })
     vim.cmd.startinsert()
 end, { desc = "Compile and run C++" })

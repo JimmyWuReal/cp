@@ -12,8 +12,8 @@ the project configuration. Restart Neovim to load it.
 Press F3 in a C++ buffer to save, compile, and run the file in an interactive
 terminal split. If compilation fails, the quickfix window opens and the cursor
 jumps to the first error in the code; use `]q` / `[q` for the next or previous
-error. Use
-`Ctrl-\ Ctrl-N` to leave terminal mode and `:close` to close the split.
+error. After the program exits, any key closes the split; once you have left
+terminal mode (`Ctrl-\ Ctrl-N`), press `q` to close it.
 
 ## VS Code
 
