@@ -34,6 +34,16 @@ vim.keymap.set({ "n", "i" }, "<F3>", function()
     })
     if result.code ~= 0 then
         vim.cmd.copen()
+        -- Keep the error list visible, but put the cursor back in the code on the first error.
+        -- Skip entries without a location (GCC's "In function ..." header, linker errors).
+        vim.cmd.wincmd("p")
+        for i, item in ipairs(vim.fn.getqflist()) do
+            if item.valid == 1 then
+                vim.cmd.cc(i)
+                break
+            end
+        end
+        vim.cmd.stopinsert()
         vim.notify("C++ build failed (exit " .. result.code .. ").", vim.log.levels.ERROR)
         return
     end

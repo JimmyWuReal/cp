@@ -10,7 +10,9 @@ Start Neovim from this repository, open `.nvim.lua`, and run `:trust` to approve
 the project configuration. Restart Neovim to load it.
 
 Press F3 in a C++ buffer to save, compile, and run the file in an interactive
-terminal split. The quickfix window opens if compilation fails. Use
+terminal split. If compilation fails, the quickfix window opens and the cursor
+jumps to the first error in the code; use `]q` / `[q` for the next or previous
+error. Use
 `Ctrl-\ Ctrl-N` to leave terminal mode and `:close` to close the split.
 
 ## VS Code
